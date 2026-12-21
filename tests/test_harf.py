@@ -50,3 +50,10 @@ def test_baslik(girdi, beklenen):
 def test_ilk_harf_buyuk():
     assert ilk_harf_buyuk("iSTANBUL BÜYÜK BİR ŞEHİR") == "İstanbul büyük bir şehir"
     assert ilk_harf_buyuk("") == ""
+
+
+def test_ilk_harf_buyuk_bostaki_bosluklari_korur():
+    # Leading whitespace must be preserved while the first letter is capitalized.
+    assert ilk_harf_buyuk(" istanbul") == " İstanbul"
+    assert ilk_harf_buyuk("   iSTANBUL") == "   İstanbul"
+    assert ilk_harf_buyuk("\tılık") == "\tIlık"

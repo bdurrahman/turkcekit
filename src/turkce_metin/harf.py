@@ -48,8 +48,13 @@ def ilk_harf_buyuk(metin: str) -> str:
 
     >>> ilk_harf_buyuk("iSTANBUL BÜYÜK BİR ŞEHİR")
     'İstanbul büyük bir şehir'
+    >>> ilk_harf_buyuk(" istanbul")
+    ' İstanbul'
     """
-    return _kelimeyi_buyut(metin)
+    for i, karakter in enumerate(metin):
+        if karakter.isalpha():
+            return metin[:i] + buyuk_harf(karakter) + kucuk_harf(metin[i + 1 :])
+    return kucuk_harf(metin)
 
 
 def baslik(metin: str) -> str:

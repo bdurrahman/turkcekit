@@ -49,4 +49,7 @@ def test_baslik(girdi, beklenen):
 
 def test_ilk_harf_buyuk():
     assert ilk_harf_buyuk("iSTANBUL BÜYÜK BİR ŞEHİR") == "İstanbul büyük bir şehir"
+    assert ilk_harf_buyuk(" istanbul") == " İstanbul"
+    assert ilk_harf_buyuk("   \tığdır İLİ") == "   \tIğdır ili"
+    assert ilk_harf_buyuk("   ") == "   "
     assert ilk_harf_buyuk("") == ""

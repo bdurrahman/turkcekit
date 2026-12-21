@@ -4,6 +4,9 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) biçimini, 
 
 ## [Yayınlanmamış]
 
+### Düzeltildi
+- `ilk_harf_buyuk` artık baştaki boşlukları koruyup ilk harfi büyütüyor.
+
 ## [0.1.0]
 
 ### Eklendi

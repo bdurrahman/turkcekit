@@ -46,10 +46,15 @@ def _kelimeyi_buyut(kelime: str) -> str:
 def ilk_harf_buyuk(metin: str) -> str:
     """Metnin yalnızca ilk harfini büyük, gerisini küçük yapar.
 
+    Baştaki boşluklar korunur; ilk *harf* büyütülür.
+
     >>> ilk_harf_buyuk("iSTANBUL BÜYÜK BİR ŞEHİR")
     'İstanbul büyük bir şehir'
+    >>> ilk_harf_buyuk("  istanbul")
+    '  İstanbul'
     """
-    return _kelimeyi_buyut(metin)
+    bosluk = len(metin) - len(metin.lstrip())
+    return metin[:bosluk] + _kelimeyi_buyut(metin[bosluk:])
 
 
 def baslik(metin: str) -> str:

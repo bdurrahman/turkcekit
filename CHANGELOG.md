@@ -4,6 +4,9 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) biçimini, 
 
 ## [Yayınlanmamış]
 
+### Eklendi
+- `python -m turkce_metin` ile `slug`, `para` ve `buyuk` komutları.
+
 ## [0.1.0]
 
 ### Eklendi

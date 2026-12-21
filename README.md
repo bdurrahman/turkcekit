@@ -89,6 +89,23 @@ sorted(kisiler, key=lambda k: sirala_anahtari(k.ad))
 
 Her fonksiyonun İngilizce bir takma adı da var: `upper`, `lower`, `title`, `capitalize`, `number_to_words`, `money_to_words`, `slugify`, `asciify`, `sort`, `sort_key`.
 
+## Komut satırından kullanım
+
+Python kodu yazmadan metinleri doğrudan terminalde dönüştürebilirsiniz:
+
+```bash
+python -m turkce_metin slug "Çok Güzel Bir Başlık"
+# cok-guzel-bir-baslik
+
+python -m turkce_metin para 1250,40
+# bin iki yüz elli Türk lirası kırk kuruş
+
+python -m turkce_metin buyuk "istanbul"
+# İSTANBUL
+```
+
+Kullanılabilir komutları görmek için `python -m turkce_metin --help` yazın.
+
 ## Katkıda bulunmak
 
 Hata bulduysanız ya da bir fikriniz varsa [bir issue açın](https://github.com/bdurrahman/turkcekit/issues). Kod katkısı için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakın. Yeni başlayanlar da çekinmeden katkı yapabilir.

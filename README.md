@@ -46,6 +46,17 @@ sayiyi_yaziya(-15)                  # 'eksi on beş'
 sayiyi_yaziya(250, bitisik=True)    # 'ikiyüzelli'
 ```
 
+### Sıra sayılarını yazıya çevirme
+
+```python
+from turkce_metin import sira_sayisi
+
+sira_sayisi(3)     # 'üçüncü'
+sira_sayisi(6)     # 'altıncı'
+sira_sayisi(24)    # 'yirmi dördüncü'
+sira_sayisi(100)   # 'yüzüncü'
+```
+
 ### Parayı yazıya çevirme (fatura, çek, makbuz)
 
 ```python
@@ -87,7 +98,7 @@ sorted(kisiler, key=lambda k: sirala_anahtari(k.ad))
 
 ### İngilizce adlar
 
-Her fonksiyonun İngilizce bir takma adı da var: `upper`, `lower`, `title`, `capitalize`, `number_to_words`, `money_to_words`, `slugify`, `asciify`, `sort`, `sort_key`.
+Her fonksiyonun İngilizce bir takma adı da var: `upper`, `lower`, `title`, `capitalize`, `number_to_words`, `ordinal_to_words`, `money_to_words`, `slugify`, `asciify`, `sort`, `sort_key`.
 
 ## Katkıda bulunmak
 

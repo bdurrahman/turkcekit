@@ -4,6 +4,9 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) biçimini, 
 
 ## [Yayınlanmamış]
 
+### Eklendi
+- `sira_sayisi` (`ordinal_to_words`): tam sayıları Türkçe sıra sayısı olarak yazma (24 → yirmi dördüncü).
+
 ## [0.1.0]
 
 ### Eklendi

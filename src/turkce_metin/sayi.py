@@ -3,13 +3,19 @@
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from typing import Union
 
-__all__ = ["sayiyi_yaziya", "parayi_yaziya"]
+__all__ = ["sayiyi_yaziya", "sira_sayisi", "parayi_yaziya"]
 
 Sayi = Union[int, float, str, Decimal]
 
 _BIRLER = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
 _ONLAR = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
 _BUYUKLUKLER = ["", "bin", "milyon", "milyar", "trilyon", "katrilyon", "kentilyon"]
+_SIRA_EKLERI = {
+    "a": "ıncı", "ı": "ıncı",
+    "e": "inci", "i": "inci",
+    "o": "uncu", "u": "uncu",
+    "ö": "üncü", "ü": "üncü",
+}
 
 _EN_BUYUK = 1000 ** len(_BUYUKLUKLER) - 1
 
@@ -79,6 +85,26 @@ def sayiyi_yaziya(sayi: int, bitisik: bool = False) -> str:
     if sayi < 0:
         return "eksi " + _birlestir(_kelimeler(-sayi), bitisik)
     return _birlestir(_kelimeler(sayi), bitisik)
+
+
+def sira_sayisi(sayi: int) -> str:
+    """Bir tam sayıyı Türkçe sıra sayısı olarak yazar.
+
+    Birden çok kelimeden oluşan sayılarda yalnızca son kelime ek alır.
+
+    >>> sira_sayisi(3)
+    'üçüncü'
+    >>> sira_sayisi(24)
+    'yirmi dördüncü'
+    """
+    metin = sayiyi_yaziya(sayi)
+    son_unlu = next(harf for harf in reversed(metin) if harf in _SIRA_EKLERI)
+    ek = _SIRA_EKLERI[son_unlu]
+    if metin[-1] in _SIRA_EKLERI:
+        ek = ek[1:]  # iki + nci, altı + ncı
+    elif metin.endswith("dört"):
+        metin = metin[:-1] + "d"
+    return metin + ek
 
 
 def _decimal(tutar: Sayi) -> Decimal:

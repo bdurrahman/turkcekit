@@ -1,7 +1,7 @@
 """turkce-metin: Türkçe metinler için küçük ve bağımlılıksız araçlar."""
 
 from .harf import baslik, buyuk_harf, ilk_harf_buyuk, kucuk_harf
-from .sayi import parayi_yaziya, sayiyi_yaziya
+from .sayi import parayi_yaziya, sayiyi_yaziya, sira_sayisi
 from .sirala import sirala, sirala_anahtari
 from .slug import ascii_yap, slug
 
@@ -13,6 +13,7 @@ lower = kucuk_harf
 title = baslik
 capitalize = ilk_harf_buyuk
 number_to_words = sayiyi_yaziya
+ordinal_to_words = sira_sayisi
 money_to_words = parayi_yaziya
 slugify = slug
 asciify = ascii_yap
@@ -25,6 +26,7 @@ __all__ = [
     "baslik",
     "ilk_harf_buyuk",
     "sayiyi_yaziya",
+    "sira_sayisi",
     "parayi_yaziya",
     "slug",
     "ascii_yap",
@@ -35,6 +37,7 @@ __all__ = [
     "title",
     "capitalize",
     "number_to_words",
+    "ordinal_to_words",
     "money_to_words",
     "slugify",
     "asciify",
